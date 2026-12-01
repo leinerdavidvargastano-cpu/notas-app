@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- Collage para el fondo del login: un "azulejo" de 600x600 que se repite.
+       Notas, polaroids de viajes, pase de abordar, carta y corazones. -->
+  <defs>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8EC5FF"/>
+      <stop offset="1" stop-color="#E3F0FF"/>
+    </linearGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC3DE"/>
+      <stop offset="0.45" stop-color="#FFE3B0"/>
+      <stop offset="0.46" stop-color="#3B8BFF"/>
+      <stop offset="1" stop-color="#1D5FD1"/>
+    </linearGradient>
+    <!-- Un corazón de 24 de ancho, centrado en (0,0) -->
+    <path id="corazon" d="M0 -3 C0 -10 -12 -11 -12 -2 C-12 5 -4 9 0 13 C4 9 12 5 12 -2 C12 -11 0 -10 0 -3Z"/>
+  </defs>
+
+  <!-- Puntitos de fondo, como estrellas -->
+  <g fill="#FFFFFF" opacity="0.25">
+    <circle cx="210" cy="30" r="1.5"/><circle cx="290" cy="120" r="1"/><circle cx="560" cy="250" r="1.5"/>
+    <circle cx="20" cy="440" r="1"/><circle cx="400" cy="470" r="1.5"/><circle cx="130" cy="580" r="1"/>
+    <circle cx="590" cy="20" r="1"/><circle cx="470" cy="590" r="1.5"/>
+  </g>
+
+  <!-- POLAROID: montañas y sol -->
+  <g transform="translate(40 40) rotate(-7 75 85)" filter="url(#sombra)">
+    <rect width="150" height="172" rx="3" fill="#FFFDF8"/>
+    <rect x="10" y="10" width="130" height="122" fill="url(#cielo)"/>
+    <circle cx="105" cy="45" r="14" fill="#FFD36E"/>
+    <polygon points="10,132 55,62 90,132" fill="#2D5FD1"/>
+    <polygon points="60,132 100,78 140,132" fill="#5A9BFF"/>
+    <polygon points="55,62 46,76 63,74" fill="#FFFFFF"/>
+    <path d="M24 152 q20 -6 40 0 t40 0" stroke="#9AA4B8" stroke-width="2" fill="none"/>
+    <!-- cinta adhesiva -->
+    <rect x="50" y="-10" width="52" height="20" fill="#FF8FC4" opacity="0.75" transform="rotate(4 76 0)"/>
+  </g>
+
+  <!-- NOTA AMARILLA: "te quiero" -->
+  <g transform="translate(335 32) rotate(6 65 65)" filter="url(#sombra)">
+    <path d="M0 0 H130 V108 L108 130 H0Z" fill="#FFE27A"/>
+    <path d="M130 108 L108 108 L108 130Z" fill="#E8C75A"/>
+    <text x="16" y="52" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#6B4B00">te quiero</text>
+    <path d="M16 74 H104 M16 92 H82" stroke="#C9A43A" stroke-width="2" stroke-linecap="round"/>
+    <use href="#corazon" transform="translate(98 104) scale(0.6)" fill="#FF5FA2"/>
+  </g>
+
+  <!-- CORAZÓN grande -->
+  <use href="#corazon" transform="translate(285 175) scale(1.3) rotate(-12)" fill="#FF5FA2"/>
+
+  <!-- AVIÓN DE PAPEL con su ruta punteada -->
+  <path d="M300 255 C340 205 400 250 440 215 S500 180 515 200" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 7" fill="none" stroke-linecap="round"/>
+  <g transform="translate(515 196) rotate(-18)">
+    <polygon points="0,0 40,-12 14,8" fill="#FFFFFF"/>
+    <polygon points="14,8 40,-12 18,16" fill="#CFE0FF"/>
+    <polygon points="14,8 18,16 12,13" fill="#9BB8F0"/>
+  </g>
+
+  <!-- PASE DE ABORDAR BOG → CTG -->
+  <g transform="translate(70 250) rotate(-4 105 44)" filter="url(#sombra)">
+    <rect width="210" height="88" rx="8" fill="#FFFDF8"/>
+    <rect width="210" height="22" rx="8" fill="#2D7DFF"/>
+    <rect y="14" width="210" height="8" fill="#2D7DFF"/>
+    <text x="12" y="16" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Pase de abordar</text>
+    <text x="14" y="58" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0B1533">BOG</text>
+    <text x="100" y="58" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0B1533">CTG</text>
+    <path d="M71 50 h18 m-6 -5 l6 5 -6 5" stroke="#FF5FA2" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="14" y="76" font-family="Arial, sans-serif" font-size="10" fill="#5B6780">Asiento 14A · 14B</text>
+    <path d="M160 26 V84" stroke="#B8C2D6" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <g stroke="#0B1533" stroke-width="2">
+      <path d="M172 34 V76 M177 34 V76 M181 34 V76 M187 34 V76 M190 34 V76 M196 34 V76"/>
+    </g>
+  </g>
+
+  <!-- PIN DE MAPA -->
+  <g transform="translate(240 345)">
+    <path d="M0 0 C-14 0 -20 10 -20 18 C-20 32 0 48 0 48 C0 48 20 32 20 18 C20 10 14 0 0 0Z" fill="#FF6FB5"/>
+    <circle cx="0" cy="18" r="7" fill="#FFFFFF"/>
+  </g>
+
+  <!-- POLAROID: playa al atardecer -->
+  <g transform="translate(405 290) rotate(9 75 85)" filter="url(#sombra)">
+    <rect width="150" height="172" rx="3" fill="#FFFDF8"/>
+    <rect x="10" y="10" width="130" height="122" fill="url(#mar)"/>
+    <circle cx="75" cy="64" r="16" fill="#FFB347"/>
+    <path d="M10 104 q16 -8 32 0 t32 0 t32 0 t34 0" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+    <path d="M10 132 V118 q40 -10 130 4 V132Z" fill="#F4D39C"/>
+    <!-- palmera -->
+    <path d="M118 120 q-4 -26 4 -46" stroke="#6B4B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M122 74 q-18 -8 -28 4 M122 74 q16 -10 26 2 M122 74 q-6 -16 -20 -14 M122 74 q8 -16 22 -12" stroke="#1F8A5B" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M40 152 q16 -6 32 0 t32 0" stroke="#9AA4B8" stroke-width="2" fill="none"/>
+    <rect x="48" y="-10" width="52" height="20" fill="#8EC5FF" opacity="0.8" transform="rotate(-5 74 0)"/>
+  </g>
+
+  <!-- NOTA ROSADA con corazón -->
+  <g transform="translate(30 380) rotate(-10 60 60)" filter="url(#sombra)">
+    <rect width="122" height="122" fill="#FF9FCB"/>
+    <use href="#corazon" transform="translate(61 54) scale(2)" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M22 96 H100" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- CARTA con sello de corazón -->
+  <g transform="translate(205 470) rotate(5 70 45)" filter="url(#sombra)">
+    <rect width="140" height="92" rx="4" fill="#FFFDF8"/>
+    <path d="M0 4 L70 52 L140 4" stroke="#D6DCE8" stroke-width="2" fill="none"/>
+    <circle cx="70" cy="52" r="13" fill="#FF5FA2"/>
+    <use href="#corazon" transform="translate(70 51) scale(0.45)" fill="#FFFFFF"/>
+  </g>
+
+  <!-- NOTA VERDE: "nuestro lugar" -->
+  <g transform="translate(395 495) rotate(-6 55 40)" filter="url(#sombra)">
+    <rect width="112" height="80" fill="#A8E6CF"/>
+    <text x="12" y="34" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#1F5B45">nuestro lugar</text>
+    <path d="M12 54 H96" stroke="#5FAF8E" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Corazones pequeños -->
+  <use href="#corazon" transform="translate(175 500) scale(0.8) rotate(10)" fill="#FF8FC4"/>
+  <use href="#corazon" transform="translate(560 120) scale(0.7) rotate(14)" fill="#FF8FC4"/>
+  <use href="#corazon" transform="translate(25 215) scale(0.6)" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+  <use href="#corazon" transform="translate(370 300) scale(0.55) rotate(-8)" fill="#8EC5FF"/>
+  <use href="#corazon" transform="translate(565 575) scale(0.6)" fill="none" stroke="#FF8FC4" stroke-width="2"/>
+</svg>

@@ -47,7 +47,7 @@ Publicada en **Render**, con la base de datos en **Neon** (PostgreSQL).
     ├── login.html     Pantalla de iniciar sesión y crear cuenta
     ├── login.js       Lógica de login y registro
     ├── login.css      Estilos del login
-    └── img/           Fotos de las personas
+    └── img/           Fotos, iconos y collage-login.svg (fondo del login)
 ```
 
 ## Cómo correrlo en local

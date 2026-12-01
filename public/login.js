@@ -71,8 +71,9 @@ formRegistro.addEventListener("submit", async function (evento) {
     formRegistro.reset();
     formRegistro.hidden = true;
     formLogin.hidden = false;
-    document.getElementById("login-error").textContent =
-      "Cuenta creada. Ahora inicia sesión.";
+    const aviso = document.getElementById("login-error");
+    aviso.textContent = "Cuenta creada. Ahora inicia sesión.";
+    aviso.classList.add("exito");   // en verde: es una buena noticia
   } catch (error) {
     // Si ni siquiera pudo hablar con el servidor (por ejemplo, está apagado)
     parrafoError.textContent = "No se pudo conectar con el servidor";
@@ -90,6 +91,7 @@ formLogin.addEventListener("submit", async function (evento) {
   // Vaciamos el párrafo de error (así desaparece el mensaje "Cuenta creada...")
   const parrafoError = document.getElementById("login-error");
   parrafoError.textContent = "";
+  parrafoError.classList.remove("exito");
 
   try {
     const respuesta = await fetch("/api/login", {
@@ -114,6 +116,22 @@ formLogin.addEventListener("submit", async function (evento) {
     parrafoError.textContent = "No se pudo conectar con el servidor";
   }
 });
+
+// ---------- 5. MOSTRAR / OCULTAR CONTRASEÑA ----------
+// Cada botón "Mostrar" sabe qué campo controla por su data-campo.
+// Cambiar type="password" a type="text" deja ver lo que se escribió.
+document.querySelectorAll(".ver-clave").forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    const campo = document.getElementById(boton.dataset.campo);
+    const oculta = campo.type === "password";
+
+    campo.type = oculta ? "text" : "password";
+    boton.textContent = oculta ? "Ocultar" : "Mostrar";
+    boton.setAttribute("aria-label", oculta ? "Ocultar contraseña" : "Mostrar contraseña");
+    campo.focus();
+  });
+});
+
 
 // ---------- REGISTRAR EL SERVICE WORKER ----------
 // Se registra cuando la página termina de cargar, para no frenar la pantalla de carga

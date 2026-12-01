@@ -1,7 +1,7 @@
 // ---------- SERVICE WORKER DE MAYLEN ----------
 // Guarda en el teléfono los archivos de la página (no los datos) para que abra rápido
 // y no se quede en blanco si falla la conexión.
-const CACHE = "maylen-v5";
+const CACHE = "maylen-v6";
 
 // Los archivos básicos que se guardan al instalar
 const BASE = ["/", "/login.html", "/style.css", "/login.css", "/script.js", "/comun.js", "/galeria.js", "/calendario.js", "/preguntas.js", "/login.js", "/img/logo.png"];

@@ -1,87 +1,143 @@
-/* ---------- CONTENEDOR DEL LOGIN ---------- */
-/* .contenedor (de style.css) ya lo centra; aquí lo hacemos más angosto,
-   porque un login se ve mejor como una tarjeta pequeña */
-.contenedor-login {
-  max-width: 400px;
-  margin-top: 3rem;
+/* ---------- FONDO: COLLAGE DE RECUERDOS ---------- */
+/* Tres capas, la primera queda encima:
+   1. Un brillo oscuro en el centro, para que la tarjeta resalte sobre el collage
+   2. El collage (img/collage-login.svg), repetido como azulejos
+   3. Azul noche de base (el mismo azul del logo) */
+body.pagina-login {
+  min-height: 100vh;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(11, 21, 51, 0.75) 0%, rgba(11, 21, 51, 0.15) 55%, rgba(11, 21, 51, 0) 75%),
+    url(img/collage-login.svg) center / 600px repeat,
+    #13214a;
 }
 
-/* ---------- TÍTULO DE CADA FORMULARIO ---------- */
-/* La misma letra cursiva Georgia que usas en los títulos de tus notas */
-.formulario h2 {
+/* ---------- CENTRAR LA TARJETA ---------- */
+/* grid + place-items: center la pone en el centro exacto de la pantalla.
+   100svh: el alto real visible en el celular (sin la barra del navegador) */
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2.5rem 1rem;
+}
+
+/* ---------- LA TARJETA: una hoja de papel con cinta ---------- */
+.tarjeta-login {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 2rem 1.75rem 1.5rem;
+  background: #fffdf8;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* La cinta adhesiva de arriba, con los colores del logo y un poco transparente */
+.tarjeta-login::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 130px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(90deg, rgba(45, 125, 255, 0.75), rgba(255, 111, 181, 0.75));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.login-logo {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+/* ---------- FORMULARIO ---------- */
+.form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-login h1 {
+  margin-bottom: 0.5rem;
+  text-align: center;
   font: italic 1.6rem Georgia, serif;
   color: var(--vino);
-  text-align: center;
-  margin-bottom: 0.4rem;
 }
 
-/* ---------- BOTÓN ---------- */
-/* El color y el hover ya vienen de style.css; solo lo separamos un poco de los campos */
-.formulario button[type="submit"] {
-  margin-top: 0.4rem;
+.form-login label {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vino);
 }
+
+.form-login input {
+  width: 100%;
+  padding: 0.75rem 0.8rem;
+  border: 1.5px solid #cfd8ea;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 1rem;   /* 16px: así el iPhone no hace zoom al tocar el campo */
+}
+.form-login input:focus {
+  outline: none;
+  border-color: var(--azul-logo);
+  box-shadow: 0 0 0 3px rgba(45, 125, 255, 0.2);
+}
+
+/* Contraseña con el botón "Mostrar" adentro, a la derecha */
+.campo-clave { position: relative; }
+.campo-clave input { padding-right: 5.2rem; }
+.ver-clave {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  color: var(--vino-claro);
+  font-size: 0.85rem;
+}
+.ver-clave:hover { background: var(--borde); color: var(--vino); }
+.ver-clave:focus-visible { outline: 2px solid var(--vino-claro); }
+
+.ayuda { font-size: 0.8rem; color: var(--suave); }
+
+.boton-entrar {
+  margin-top: 0.9rem;
+  padding: 0.8rem;
+  font-size: 1rem;
+}
+.boton-entrar:focus-visible { outline: 3px solid var(--azul-logo); outline-offset: 2px; }
 
 /* ---------- MENSAJES DE ERROR O AVISO ---------- */
 .mensaje {
   text-align: center;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--vino-claro);
+  color: #b91c1c;
 }
-
-/* :empty = párrafo sin nada escrito. Lo escondemos para que no deje
-   un hueco vacío cuando no hay ningún mensaje */
-.mensaje:empty {
-  display: none;
-}
+/* :empty = párrafo sin nada escrito. Lo escondemos para que no deje un hueco */
+.mensaje:empty { display: none; }
+/* El aviso "Cuenta creada…" es buena noticia: va en verde */
+.mensaje.exito { color: #15803d; }
 
 /* ---------- LINK PARA CAMBIAR ENTRE LOGIN Y REGISTRO ---------- */
 .cambio {
+  margin-top: 0.6rem;
   text-align: center;
   font-size: 0.9rem;
   color: var(--suave);
 }
+.cambio a { color: var(--vino-claro); font-weight: 600; }
+.cambio a:hover { color: var(--vino); }
 
-.cambio a {
-  color: var(--vino-claro);
-  font-weight: 600;
-}
-
-.cambio a:hover {
-  color: var(--vino);
-}
-
-/* ---------- LOGO ---------- */
-.logo-app {
-  display: block;
-  width: 190px;            /* tamaño en pantalla; el archivo mide 512, así se ve nítido en celulares */
-  height: auto;            /* mantiene la proporción */
-  margin: 0 auto 1rem;     /* centrado, con espacio debajo */
-  /* El PNG es transparente: esta tarjeta crema le da un fondo claro para que
-     el texto azul marino se lea sobre la foto y el vinotinto de la página */
-  padding: 1rem 1.25rem;
-  background: rgba(255, 250, 243, 0.94);
-  border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-/* ---------- HEADER DEL LOGIN (variante del header principal) ---------- */
-/* El login no necesita quedarse pegado arriba al hacer scroll */
-.header-login { position: relative; }
-
-/* Una sola columna, todo centrado: el logo arriba y el título debajo */
-.header-login .header-interior {
-  grid-template-columns: 1fr;
-  justify-items: center;
-  gap: 0.3rem;
-  padding: 0.4rem 0;
-}
-.header-login .header-logo { justify-self: center; }
-.header-login .header-logo img { height: 96px; }
-
-@media (max-width: 560px) {
-  .header-login .header-logo img { height: 76px; }
-  /* style.css esconde el subtítulo en celular para el header principal;
-     en el login sí lo dejamos, porque hay espacio de sobra */
-  .header-login .subtitulo { display: block; }
+/* Celular: el collage un poco más pequeño y la tarjeta con menos relleno */
+@media (max-width: 480px) {
+  body.pagina-login { background-size: auto, 440px, auto; }
+  .tarjeta-login { padding: 1.75rem 1.25rem 1.25rem; }
 }

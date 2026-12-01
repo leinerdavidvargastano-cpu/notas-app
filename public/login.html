@@ -13,67 +13,69 @@
     <meta name="apple-mobile-web-app-title" content="MAYLEN" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Entrar</title>
+  <title>Entrar · Nuestros recuerdos</title>
 
-  <!-- Primero tu CSS de siempre (colores, fondo, campos, botones)... -->
+  <!-- Primero tu CSS de siempre (colores y botones)... -->
   <link rel="stylesheet" href="style.css">
   <!-- ...y después el de esta pantalla. Si dos reglas chocan, gana la que va después -->
   <link rel="stylesheet" href="login.css">
       <!-- Icono que aparece en la pestaña del navegador -->
     <link rel="icon" href="img/maylen.ico" sizes="any" />
 </head>
-<body>
+<body class="pagina-login">
 
-  <!-- El mismo encabezado vinotinto de tu página principal -->
-    <header class="header header-login">
-    <div class="header-interior">
+  <main class="login">
 
-      <!-- Aquí el logo no es un enlace: sin sesión, "/" mandaría de vuelta al login -->
-      <div class="header-logo">
-        <img src="img/logo.png" alt="MAYLEN" width="96" height="96" />
-      </div>
+    <!-- Una sola tarjeta de papel con cinta arriba (la cinta es un ::before en login.css) -->
+    <div class="tarjeta-login">
+      <!-- El logo ya trae el lema "Un lugar para nuestra historia" -->
+      <img class="login-logo" src="img/logo.png" alt="MAYLEN, un lugar para nuestra historia" width="120" height="120" />
 
-      <div class="header-titulo">
-        <h1>Nuestros recuerdos</h1>
-        <p class="subtitulo">Un lugar para nuestra historia</p>
-      </div>
+      <!-- FORMULARIO DE INICIAR SESIÓN -->
+      <form id="form-login" class="form-login">
+        <h1>Iniciar sesión</h1>
 
+        <!-- label + for: al tocar el texto se enfoca el campo, y los lectores de pantalla lo leen -->
+        <!-- autocomplete: el navegador ofrece el correo y la contraseña guardados -->
+        <label for="login-email">Correo</label>
+        <input type="email" id="login-email" autocomplete="email" placeholder="tu@correo.com" required>
+
+        <label for="login-password">Contraseña</label>
+        <div class="campo-clave">
+          <input type="password" id="login-password" autocomplete="current-password" required>
+          <button type="button" class="ver-clave" data-campo="login-password" aria-label="Mostrar contraseña">Mostrar</button>
+        </div>
+
+        <button type="submit" class="boton-entrar">Entrar</button>
+
+        <!-- role="alert": el lector de pantalla anuncia el error apenas aparece -->
+        <p id="login-error" class="mensaje" role="alert"></p>
+
+        <p class="cambio">¿Aún no tienes cuenta? <a href="#" id="ir-registro">Crear cuenta</a></p>
+      </form>
+
+      <!-- FORMULARIO DE REGISTRO (empieza oculto) -->
+      <form id="form-registro" class="form-login" hidden>
+        <h1>Crear cuenta</h1>
+
+        <label for="registro-email">Correo</label>
+        <input type="email" id="registro-email" autocomplete="email" placeholder="tu@correo.com" required>
+
+        <label for="registro-password">Contraseña</label>
+        <div class="campo-clave">
+          <!-- new-password: el navegador puede sugerir una contraseña segura -->
+          <input type="password" id="registro-password" autocomplete="new-password" minlength="8" required aria-describedby="ayuda-clave">
+          <button type="button" class="ver-clave" data-campo="registro-password" aria-label="Mostrar contraseña">Mostrar</button>
+        </div>
+        <p id="ayuda-clave" class="ayuda">Mínimo 8 caracteres.</p>
+
+        <button type="submit" class="boton-entrar">Crear cuenta</button>
+
+        <p id="registro-error" class="mensaje" role="alert"></p>
+
+        <p class="cambio">¿Ya tienes cuenta? <a href="#" id="ir-login">Iniciar sesión</a></p>
+      </form>
     </div>
-  </header>
-
-  <main class="contenedor contenedor-login">
-
-        <!-- Logo de la app. alt: el texto que lee un lector de pantalla -->
-    
-
-    <!-- FORMULARIO DE INICIAR SESIÓN -->
-    <!-- class="formulario": reutiliza la tarjeta y los campos de style.css -->
-    <form id="form-login" class="formulario">
-      <h2>Iniciar sesión</h2>
-
-      <input type="email" id="login-email" placeholder="Correo" required>
-      <input type="password" id="login-password" placeholder="Contraseña" required>
-
-      <button type="submit">Entrar</button>
-
-      <p id="login-error" class="mensaje"></p>
-
-      <p class="cambio">¿Aún no tienes cuenta? <a href="#" id="ir-registro">Crear cuenta</a></p>
-    </form>
-
-    <!-- FORMULARIO DE REGISTRO (empieza oculto) -->
-    <form id="form-registro" class="formulario" hidden>
-      <h2>Crear cuenta</h2>
-
-      <input type="email" id="registro-email" placeholder="Correo" required>
-      <input type="password" id="registro-password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" required>
-
-      <button type="submit">Crear cuenta</button>
-
-      <p id="registro-error" class="mensaje"></p>
-
-      <p class="cambio">¿Ya tienes cuenta? <a href="#" id="ir-login">Iniciar sesión</a></p>
-    </form>
 
   </main>
 
